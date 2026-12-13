@@ -1,0 +1,582 @@
+import { Kitchen, MenuItem, NeighborhoodPreset } from '../types/delivery';
+
+export const IMAGES = {
+  heroSpread: '/src/assets/images/hero_tablefront_spread_1797172994461.jpg',
+  margheritaPizza: '/src/assets/images/dish_margherita_pizza_1797173004627.jpg',
+  tonkotsuRamen: '/src/assets/images/dish_tonkotsu_ramen_1797173005323.jpg',
+  harvestBowl: '/src/assets/images/dish_harvest_bowl_1797172993738.jpg',
+  smashBurger: '/src/assets/images/dish_smash_burger_1797173006908.jpg',
+  matchaPastry: '/src/assets/images/dish_matcha_pastry_1797172994260.jpg',
+} as const;
+
+export const NEIGHBORHOOD_PRESETS: NeighborhoodPreset[] = [
+  {
+    id: 'downtown',
+    label: 'Arts District',
+    address: '418 Mateo St, Loft 3B',
+    etaOffset: 0,
+  },
+  {
+    id: 'midtown',
+    label: 'Midtown West',
+    address: '210 Market St, Suite 400',
+    etaOffset: 4,
+  },
+  {
+    id: 'riverside',
+    label: 'North Quay',
+    address: '890 Harbor Blvd, Apt 12',
+    etaOffset: 6,
+  },
+];
+
+export const KITCHENS: Kitchen[] = [
+  {
+    id: 'forno-flour',
+    name: 'Forno & Flour',
+    neighborhood: 'Arts District',
+    cuisine: 'Wood-Fired Pizza',
+    tagline: '72-hour naturally leavened sourdough baked at 900°F.',
+    story:
+      'Every dough ball is cold-fermented for three days using organic stone-ground flour, then blistered for 90 seconds over seasoned white oak.',
+    rating: 4.9,
+    reviewCount: 428,
+    etaMin: 22,
+    etaMax: 30,
+    deliveryFee: 2.99,
+    startingPrice: 17.5,
+    featuredTag: 'Chef Favorite',
+    image: IMAGES.margheritaPizza,
+    signatureDishId: 'ff-margherita',
+  },
+  {
+    id: 'kuroda-broth',
+    name: 'Kuroda Broth House',
+    neighborhood: 'Little Tokyo',
+    cuisine: 'Ramen & Broth',
+    tagline: '18-hour pork bone & kombu broths with hand-cut alkaline noodles.',
+    story:
+      'Noodles and broth travel in separate thermal vessels so every bowl arrives steaming with crisp scallions and intact springy texture.',
+    rating: 4.9,
+    reviewCount: 612,
+    etaMin: 25,
+    etaMax: 34,
+    deliveryFee: 2.99,
+    startingPrice: 18.0,
+    featuredTag: 'Top Rated',
+    image: IMAGES.tonkotsuRamen,
+    signatureDishId: 'kb-tonkotsu',
+  },
+  {
+    id: 'verdant-kitchen',
+    name: 'Verdant Kitchen',
+    neighborhood: 'Midtown West',
+    cuisine: 'Artisan Bowls',
+    tagline: 'Wild-caught fish, roasted brassicas, and heritage grains.',
+    story:
+      'Sourced every morning from regional growers within 60 miles, dressed to order with cold-pressed olive oil and bright herb emulsions.',
+    rating: 4.8,
+    reviewCount: 319,
+    etaMin: 18,
+    etaMax: 26,
+    deliveryFee: 1.99,
+    startingPrice: 16.5,
+    image: IMAGES.harvestBowl,
+    signatureDishId: 'vk-salmon-farro',
+  },
+  {
+    id: 'alder-griddle',
+    name: 'Alder & Griddle',
+    neighborhood: 'South End',
+    cuisine: 'Smash Burgers',
+    tagline: 'Dry-aged chuck smashed crisp on cast iron with rosemary fries.',
+    story:
+      'Coarse-ground 28-day dry-aged beef seared to lace-edged perfection, layered with aged Tillamook cheddar on house-baked potato brioche.',
+    rating: 4.8,
+    reviewCount: 504,
+    etaMin: 20,
+    etaMax: 28,
+    deliveryFee: 2.49,
+    startingPrice: 15.5,
+    image: IMAGES.smashBurger,
+    signatureDishId: 'ag-double-smash',
+  },
+  {
+    id: 'maison-solenne',
+    name: 'Maison Solenne',
+    neighborhood: 'North Quay',
+    cuisine: 'Bakery & Matcha',
+    tagline: 'Cultured-butter viennoiserie and single-origin Uji matcha.',
+    story:
+      'Hand-laminated three-day croissants, roasted pistachio tarts, and stone-milled ceremonial matcha whisked cold with house oat milk.',
+    rating: 4.9,
+    reviewCount: 287,
+    etaMin: 15,
+    etaMax: 22,
+    deliveryFee: 1.99,
+    startingPrice: 11.5,
+    featuredTag: 'Baked Fresh',
+    image: IMAGES.matchaPastry,
+    signatureDishId: 'ms-cardamom-pairing',
+  },
+  {
+    id: 'saffron-collective',
+    name: 'Tablefront Tasting Collective',
+    neighborhood: 'Arts District',
+    cuisine: 'Shared Feasts',
+    tagline: 'Multi-kitchen dinner spreads curated for two to four guests.',
+    story:
+      'Skip the single-menu compromise. Our flagship commissary coordinates synchronized hot dispatch across wood-fired pies, broth bowls, and sourdough.',
+    rating: 4.9,
+    reviewCount: 194,
+    etaMin: 28,
+    etaMax: 36,
+    deliveryFee: 0,
+    startingPrice: 44.0,
+    featuredTag: 'Free Delivery',
+    image: IMAGES.heroSpread,
+    signatureDishId: 'sc-dinner-spread',
+  },
+];
+
+export const MENU_ITEMS: MenuItem[] = [
+  // Forno & Flour
+  {
+    id: 'ff-margherita',
+    kitchenId: 'forno-flour',
+    kitchenName: 'Forno & Flour',
+    name: 'Buffalo Margherita Classica',
+    description:
+      'Crushed San Marzano DOP tomatoes, fresh Campania buffalo mozzarella, sweet basil, cold-pressed Sicilian olive oil.',
+    price: 18.5,
+    calories: 780,
+    prepMinutes: 14,
+    category: 'Wood-Fired Pizza',
+    dietary: ['Vegetarian'],
+    featuredTag: 'Signature Pie',
+    image: IMAGES.margheritaPizza,
+    options: [
+      { id: 'std', label: '12" Wood-Fired Sourdough', priceDelta: 0 },
+      { id: 'gf', label: '12" Gluten-Free Cauliflower Crust', priceDelta: 3.5 },
+      { id: 'lg', label: '16" Sharing Size', priceDelta: 7.0 },
+    ],
+    addOns: [
+      { id: 'burrata', label: 'Whole Burrata Ball', price: 4.5 },
+      { id: 'calabrian', label: 'Calabrian Chili Oil Drizzle', price: 1.75 },
+      { id: 'prosciutto', label: '24-Month Prosciutto di Parma', price: 5.0 },
+    ],
+  },
+  {
+    id: 'ff-diavola',
+    kitchenId: 'forno-flour',
+    kitchenName: 'Forno & Flour',
+    name: 'Soppressata & Hot Honey Diavola',
+    description:
+      'Crispy cup-and-char pepperoni, Calabrian chili paste, fior di latte, wildflower hot honey finish.',
+    price: 21.0,
+    calories: 910,
+    prepMinutes: 15,
+    category: 'Wood-Fired Pizza',
+    dietary: ['Spicy'],
+    image: IMAGES.margheritaPizza,
+    options: [
+      { id: 'std', label: '12" Wood-Fired Sourdough', priceDelta: 0 },
+      { id: 'lg', label: '16" Sharing Size', priceDelta: 7.0 },
+    ],
+    addOns: [
+      { id: 'ricotta', label: 'Whipped Lemon Ricotta', price: 3.0 },
+      { id: 'arugula', label: 'Wild Baby Arugula', price: 2.25 },
+    ],
+  },
+  {
+    id: 'ff-funghi',
+    kitchenId: 'forno-flour',
+    kitchenName: 'Forno & Flour',
+    name: 'Roasted Maitake & Taleggio White Pie',
+    description:
+      'Wood-roasted maitake and cremini mushrooms, creamy taleggio, caramelized shallot, fresh thyme, black pepper.',
+    price: 20.5,
+    calories: 820,
+    prepMinutes: 15,
+    category: 'Wood-Fired Pizza',
+    dietary: ['Vegetarian'],
+    image: IMAGES.margheritaPizza,
+    options: [
+      { id: 'std', label: '12" Wood-Fired Sourdough', priceDelta: 0 },
+      { id: 'lg', label: '16" Sharing Size', priceDelta: 7.0 },
+    ],
+    addOns: [
+      { id: 'truffle', label: 'Black Truffle Butter Finish', price: 3.75 },
+      { id: 'egg', label: 'Soft-Baked Farm Egg', price: 2.5 },
+    ],
+  },
+  {
+    id: 'ff-focaccia',
+    kitchenId: 'forno-flour',
+    kitchenName: 'Forno & Flour',
+    name: 'Sea Salt Rosemary Focaccia & Whipped Herb Butter',
+    description:
+      'Crisp olive-oil blistered sourdough slab topped with Maldon sea salt flakes and roasted garlic.',
+    price: 9.5,
+    calories: 440,
+    prepMinutes: 8,
+    category: 'Wood-Fired Pizza',
+    dietary: ['Vegetarian'],
+    image: IMAGES.heroSpread,
+    options: [
+      { id: 'half', label: 'Warm Half Loaf (4 slices)', priceDelta: 0 },
+      { id: 'full', label: 'Full Hearth Loaf (8 slices)', priceDelta: 5.5 },
+    ],
+    addOns: [
+      { id: 'marinara', label: 'Warm San Marzano Dipping Cup', price: 2.0 },
+      { id: 'olives', label: 'Marinated Castelvetrano Olives', price: 3.5 },
+    ],
+  },
+
+  // Kuroda Broth House
+  {
+    id: 'kb-tonkotsu',
+    kitchenId: 'kuroda-broth',
+    kitchenName: 'Kuroda Broth House',
+    name: 'Hakata Rich Tonkotsu Ramen',
+    description:
+      '18-hour silky pork bone broth, charred Berkshire chashu belly, marinated ajitama egg, wood ear mushrooms, scallions, nori.',
+    price: 19.0,
+    calories: 860,
+    prepMinutes: 14,
+    category: 'Ramen & Broth',
+    dietary: [],
+    featuredTag: 'House Classic',
+    image: IMAGES.tonkotsuRamen,
+    options: [
+      { id: 'rich', label: 'Classic Richness · Firm Noodles', priceDelta: 0 },
+      { id: 'spicy', label: 'Black Garlic & Chili Rayu', priceDelta: 1.5 },
+      { id: 'gf', label: 'Substitute Rice Noodles', priceDelta: 1.5 },
+    ],
+    addOns: [
+      { id: 'chashu', label: 'Extra Seared Chashu (2 pcs)', price: 4.5 },
+      { id: 'egg', label: 'Extra Ajitama Marinated Egg', price: 2.5 },
+      { id: 'kaedama', label: 'Extra Noodle Refill (Kaedama)', price: 3.0 },
+    ],
+  },
+  {
+    id: 'kb-tantan',
+    kitchenId: 'kuroda-broth',
+    kitchenName: 'Kuroda Broth House',
+    name: 'Spicy Sesame Tantanmen',
+    description:
+      'Toasted golden sesame tare, chili-braised pork soboro, bok choy, crispy shallots, Sichuan peppercorn aroma.',
+    price: 19.5,
+    calories: 890,
+    prepMinutes: 14,
+    category: 'Ramen & Broth',
+    dietary: ['Spicy'],
+    image: IMAGES.tonkotsuRamen,
+    options: [
+      { id: 'med', label: 'Medium Heat', priceDelta: 0 },
+      { id: 'hot', label: 'Extra Chili Crisp', priceDelta: 0.75 },
+    ],
+    addOns: [
+      { id: 'egg', label: 'Ajitama Marinated Egg', price: 2.5 },
+      { id: 'corn', label: 'Charred Hokkaido Sweet Corn', price: 2.0 },
+    ],
+  },
+  {
+    id: 'kb-shio-kombu',
+    kitchenId: 'kuroda-broth',
+    kitchenName: 'Kuroda Broth House',
+    name: 'Roasted Shiitake & Yuzu Shio Ramen',
+    description:
+      'Clear roasted mushroom and kelp dashi, crispy tofu, bamboo shoots, yuzu zest, charred scallions.',
+    price: 18.0,
+    calories: 640,
+    prepMinutes: 12,
+    category: 'Ramen & Broth',
+    dietary: ['Vegetarian', 'Dairy-Free'],
+    image: IMAGES.tonkotsuRamen,
+    options: [
+      { id: 'wheat', label: 'Handmade Alkaline Noodles', priceDelta: 0 },
+      { id: 'gf', label: 'Gluten-Free Rice Noodles', priceDelta: 1.5 },
+    ],
+    addOns: [
+      { id: 'tofu', label: 'Extra Crispy Sesame Tofu', price: 3.0 },
+      { id: 'nori', label: 'Toasted Ariake Nori Stack', price: 1.5 },
+    ],
+  },
+  {
+    id: 'kb-gyoza',
+    kitchenId: 'kuroda-broth',
+    kitchenName: 'Kuroda Broth House',
+    name: 'Crispy Skirt Pork & Ginger Gyoza (6 pcs)',
+    description:
+      'Pan-seared dumplings with lacy golden crust, served with house yuzu-ponzu and toasted chili oil.',
+    price: 11.0,
+    calories: 390,
+    prepMinutes: 10,
+    category: 'Ramen & Broth',
+    dietary: ['Dairy-Free'],
+    image: IMAGES.tonkotsuRamen,
+    options: [
+      { id: 'pork', label: 'Heritage Pork & Ginger', priceDelta: 0 },
+      { id: 'veg', label: 'Shiitake & Cabbage (Vegan)', priceDelta: 0 },
+    ],
+    addOns: [
+      { id: 'chili', label: 'Side Jar of House Chili Crisp', price: 2.5 },
+    ],
+  },
+
+  // Verdant Kitchen
+  {
+    id: 'vk-salmon-farro',
+    kitchenId: 'verdant-kitchen',
+    kitchenName: 'Verdant Kitchen',
+    name: 'Seared Wild Salmon & Farro Harvest Bowl',
+    description:
+      'Crisp-skinned Pacific king salmon, warm nutty farro, charred broccolini, avocado, watermelon radish, green herb tahini.',
+    price: 21.5,
+    calories: 690,
+    prepMinutes: 12,
+    category: 'Artisan Bowls',
+    dietary: ['Dairy-Free'],
+    featuredTag: 'Most Ordered',
+    image: IMAGES.harvestBowl,
+    options: [
+      { id: 'farro', label: 'Heritage Farro Base', priceDelta: 0 },
+      { id: 'quinoa', label: 'Tri-Color Quinoa (Gluten-Free)', priceDelta: 1.0 },
+      { id: 'greens', label: 'Little Gem & Kale Base', priceDelta: 0 },
+    ],
+    addOns: [
+      { id: 'avocado', label: 'Extra Half Avocado', price: 2.5 },
+      { id: 'egg', label: '6-Minute Pasture Egg', price: 2.25 },
+      { id: 'tahini', label: 'Extra Herb Tahini Dressing', price: 1.25 },
+    ],
+  },
+  {
+    id: 'vk-miso-cauliflower',
+    kitchenId: 'verdant-kitchen',
+    kitchenName: 'Verdant Kitchen',
+    name: 'Miso-Glazed Cauliflower & Crispy Chickpea Bowl',
+    description:
+      'Caramelized white miso cauliflower, spiced chickpeas, pickled red cabbage, toasted pepitas, lemon-cashew crema.',
+    price: 16.5,
+    calories: 560,
+    prepMinutes: 10,
+    category: 'Artisan Bowls',
+    dietary: ['Vegetarian', 'Gluten-Free', 'Dairy-Free'],
+    image: IMAGES.harvestBowl,
+    options: [
+      { id: 'quinoa', label: 'Warm Quinoa & Greens', priceDelta: 0 },
+      { id: 'rice', label: 'Forbidden Black Rice', priceDelta: 1.0 },
+    ],
+    addOns: [
+      { id: 'halloumi', label: 'Seared Halloumi Slices', price: 4.0 },
+      { id: 'avocado', label: 'Sliced Avocado', price: 2.5 },
+    ],
+  },
+  {
+    id: 'vk-harissa-chicken',
+    kitchenId: 'verdant-kitchen',
+    kitchenName: 'Verdant Kitchen',
+    name: 'Charred Harissa Chicken & Sweet Potato Bowl',
+    description:
+      'Free-range chicken thigh roasted with rose harissa, honeyed sweet potatoes, cucumber-mint relish, whipped feta.',
+    price: 18.5,
+    calories: 640,
+    prepMinutes: 12,
+    category: 'Artisan Bowls',
+    dietary: ['Spicy', 'Gluten-Free'],
+    image: IMAGES.harvestBowl,
+    options: [
+      { id: 'rice', label: 'Herb Jasmine Rice', priceDelta: 0 },
+      { id: 'greens', label: 'Baby Kale & Arugula', priceDelta: 0 },
+    ],
+    addOns: [
+      { id: 'feta', label: 'Extra Whipped Feta', price: 2.0 },
+      { id: 'pita', label: 'Warm Hearth Pita', price: 2.5 },
+    ],
+  },
+
+  // Alder & Griddle
+  {
+    id: 'ag-double-smash',
+    kitchenId: 'alder-griddle',
+    kitchenName: 'Alder & Griddle',
+    name: 'Double Dry-Aged Smash Burger & Rosemary Fries',
+    description:
+      'Two lace-edged dry-aged beef patties, aged Tillamook cheddar, balsamic onions, house kosher pickles, toasted potato brioche.',
+    price: 18.5,
+    calories: 980,
+    prepMinutes: 13,
+    category: 'Smash Burgers',
+    dietary: [],
+    featuredTag: 'Best Seller',
+    image: IMAGES.smashBurger,
+    options: [
+      { id: 'double', label: 'Double Patty + Rosemary Fries', priceDelta: 0 },
+      { id: 'triple', label: 'Triple Patty + Rosemary Fries', priceDelta: 4.5 },
+      { id: 'single', label: 'Single Patty + Rosemary Fries', priceDelta: -3.0 },
+    ],
+    addOns: [
+      { id: 'bacon', label: 'Thick-Cut Smoked Bacon', price: 3.25 },
+      { id: 'truffle-aioli', label: 'Black Garlic Truffle Aioli', price: 1.75 },
+      { id: 'jalapeno', label: 'Pickled Fresno Chilies', price: 1.25 },
+    ],
+  },
+  {
+    id: 'ag-crispy-chicken',
+    kitchenId: 'alder-griddle',
+    kitchenName: 'Alder & Griddle',
+    name: 'Buttermilk Crispy Chicken Sandwich & Slaw',
+    description:
+      'Double-dredged heritage chicken thigh, dill pickle brine, fennel cabbage slaw, smoky honey mustard on warm brioche.',
+    price: 16.5,
+    calories: 820,
+    prepMinutes: 14,
+    category: 'Smash Burgers',
+    dietary: [],
+    image: IMAGES.smashBurger,
+    options: [
+      { id: 'classic', label: 'Classic Crispy + Fries', priceDelta: 0 },
+      { id: 'nashville', label: 'Cayenne Chili Glazed + Fries', priceDelta: 1.0 },
+    ],
+    addOns: [
+      { id: 'cheddar', label: 'Melted Aged Cheddar', price: 1.75 },
+      { id: 'pickles', label: 'Extra Bread & Butter Pickles', price: 1.0 },
+    ],
+  },
+  {
+    id: 'ag-impossible-melt',
+    kitchenId: 'alder-griddle',
+    kitchenName: 'Alder & Griddle',
+    name: 'Griddled Maitake & Swiss Patty Melt',
+    description:
+      'Seared plant-based patty with roasted mushrooms, caramelized shallots, gruyere cheese, and griddled rye.',
+    price: 15.5,
+    calories: 710,
+    prepMinutes: 12,
+    category: 'Smash Burgers',
+    dietary: ['Vegetarian'],
+    image: IMAGES.smashBurger,
+    options: [
+      { id: 'fries', label: 'Served with Rosemary Fries', priceDelta: 0 },
+      { id: 'salad', label: 'Served with Little Gem Salad', priceDelta: 0 },
+    ],
+    addOns: [
+      { id: 'avocado', label: 'Sliced Avocado', price: 2.5 },
+    ],
+  },
+
+  // Maison Solenne
+  {
+    id: 'ms-cardamom-pairing',
+    kitchenId: 'maison-solenne',
+    kitchenName: 'Maison Solenne',
+    name: 'Cardamom Croissant, Pistachio Tart & Iced Matcha',
+    description:
+      'Flaky 27-layer cultured butter croissant dusted with pearl sugar, roasted Bronte pistachio frangipane tartlet, and ceremonial Uji matcha.',
+    price: 16.5,
+    calories: 620,
+    prepMinutes: 8,
+    category: 'Bakery & Matcha',
+    dietary: ['Vegetarian'],
+    featuredTag: 'Morning Pairing',
+    image: IMAGES.matchaPastry,
+    options: [
+      { id: 'oat', label: 'Iced Matcha with House Oat Milk', priceDelta: 0 },
+      { id: 'whole', label: 'Iced Matcha with Organic Whole Milk', priceDelta: 0 },
+      { id: 'hot', label: 'Hot Whisked Matcha Latte', priceDelta: 0 },
+    ],
+    addOns: [
+      { id: 'extra-croissant', label: 'Add Second Cardamom Croissant', price: 5.5 },
+      { id: 'espresso', label: 'Single Origin Espresso Shot', price: 3.5 },
+    ],
+  },
+  {
+    id: 'ms-pastry-box',
+    kitchenId: 'maison-solenne',
+    kitchenName: 'Maison Solenne',
+    name: 'Artisan Viennoiserie Box of Four',
+    description:
+      'Two classic butter croissants, one dark chocolate pain au chocolat, and one caramelized kouign-amann baked this morning.',
+    price: 21.0,
+    calories: 1420,
+    prepMinutes: 6,
+    category: 'Bakery & Matcha',
+    dietary: ['Vegetarian'],
+    image: IMAGES.matchaPastry,
+    options: [
+      { id: 'assorted', label: 'Chef Assortment (4 Pastries)', priceDelta: 0 },
+      { id: 'all-butter', label: '4 Classic Cultured Butter Croissants', priceDelta: -1.0 },
+    ],
+    addOns: [
+      { id: 'jam', label: 'Jar of Blackberry Violet Compote', price: 4.5 },
+    ],
+  },
+  {
+    id: 'ms-pistachio-tart',
+    kitchenId: 'maison-solenne',
+    kitchenName: 'Maison Solenne',
+    name: 'Roasted Sicilian Pistachio & Orange Blossom Tart',
+    description:
+      'Crisp almond pâte sucrée filled with stone-ground pistachio cream and crushed toasted pistachios.',
+    price: 11.5,
+    calories: 410,
+    prepMinutes: 5,
+    category: 'Bakery & Matcha',
+    dietary: ['Vegetarian'],
+    image: IMAGES.matchaPastry,
+    options: [
+      { id: 'single', label: 'Individual 4" Tartlet', priceDelta: 0 },
+      { id: 'duo', label: 'Two Tartlets', priceDelta: 10.0 },
+    ],
+    addOns: [
+      { id: 'creme', label: 'Side of Vanilla Bean Crème Fraîche', price: 2.0 },
+    ],
+  },
+
+  // Tablefront Tasting Collective
+  {
+    id: 'sc-dinner-spread',
+    kitchenId: 'saffron-collective',
+    kitchenName: 'Tablefront Tasting Collective',
+    name: 'Neighborhood Table Spread (Serves 2–3)',
+    description:
+      'One 12" Wood-Fired Margherita Pie, one Hakata Tonkotsu Ramen, one Wild Salmon Harvest Bowl, and warm sourdough bread with olive oil.',
+    price: 54.0,
+    calories: 2350,
+    prepMinutes: 22,
+    category: 'Shared Feasts',
+    dietary: [],
+    featuredTag: 'Save 15% Bundle',
+    image: IMAGES.heroSpread,
+    options: [
+      { id: 'classic', label: 'Classic Collective Trio + Sourdough', priceDelta: 0 },
+      { id: 'veg', label: 'All-Vegetarian Spread Substitution', priceDelta: -2.0 },
+    ],
+    addOns: [
+      { id: 'matcha-duo', label: 'Add 2 Iced Ceremonial Matchas', price: 11.0 },
+      { id: 'tart', label: 'Add 2 Pistachio Tartlets', price: 18.0 },
+    ],
+  },
+  {
+    id: 'sc-weekend-brunch',
+    kitchenId: 'saffron-collective',
+    kitchenName: 'Tablefront Tasting Collective',
+    name: 'Sunday Pastry & Harvest Brunch Table',
+    description:
+      'Two Salmon Farro Bowls, Box of Four Artisan Pastries from Maison Solenne, and two cold-whisked oat matcha lattes.',
+    price: 44.0,
+    calories: 1940,
+    prepMinutes: 18,
+    category: 'Shared Feasts',
+    dietary: [],
+    image: IMAGES.heroSpread,
+    options: [
+      { id: 'two', label: 'Brunch for Two', priceDelta: 0 },
+      { id: 'four', label: 'Brunch for Four', priceDelta: 38.0 },
+    ],
+    addOns: [
+      { id: 'focaccia', label: 'Add Warm Rosemary Focaccia', price: 7.5 },
+    ],
+  },
+];

@@ -1,0 +1,6 @@
+{
+  "name": "Tablefront",
+  "description": "Neighborhood kitchens, plated hot and delivered straight to your table. Browse curated local restaurants, customize dishes, and track courier delivery live.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
